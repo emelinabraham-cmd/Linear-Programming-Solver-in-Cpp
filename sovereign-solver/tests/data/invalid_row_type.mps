@@ -1,0 +1,5 @@
+NAME          TESTPROB
+ROWS
+ N  COST
+ X  BADROW
+ENDATA

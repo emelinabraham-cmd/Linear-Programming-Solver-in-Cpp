@@ -1,0 +1,5 @@
+if(EXISTS "/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/test_lu_factorization[1]_tests.cmake")
+  include("/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/test_lu_factorization[1]_tests.cmake")
+else()
+  add_test(test_lu_factorization_NOT_BUILT test_lu_factorization_NOT_BUILT)
+endif()

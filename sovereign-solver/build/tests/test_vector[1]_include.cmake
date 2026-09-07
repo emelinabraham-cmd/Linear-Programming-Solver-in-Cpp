@@ -1,0 +1,5 @@
+if(EXISTS "/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/test_vector[1]_tests.cmake")
+  include("/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/test_vector[1]_tests.cmake")
+else()
+  add_test(test_vector_NOT_BUILT test_vector_NOT_BUILT)
+endif()

@@ -1,0 +1,5 @@
+if(EXISTS "/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/test_csc_matrix[1]_tests.cmake")
+  include("/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/test_csc_matrix[1]_tests.cmake")
+else()
+  add_test(test_csc_matrix_NOT_BUILT test_csc_matrix_NOT_BUILT)
+endif()

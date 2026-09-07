@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/test_simplex_solver.dir/lp/test_simplex_solver.cpp.o -o test_simplex_solver  ../libsovereign_core.a ../lib/libgtest_main.a ../lib/libgtest.a 

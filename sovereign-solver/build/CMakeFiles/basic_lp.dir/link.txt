@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/basic_lp.dir/examples/basic_lp.cpp.o -o basic_lp  libsovereign_core.a 

@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/test_vector.dir/linalg/test_vector.cpp.o -o test_vector  ../libsovereign_core.a ../lib/libgtest_main.a ../lib/libgtest.a 

@@ -1,0 +1,9 @@
+NAME          TESTPROB
+ROWS
+ N  COST
+ L  LIMIT1
+ G  LIMIT2
+COLUMNS
+    X1      COST       5   LIMIT1     2
+    X2      LIMIT1     4   LIMIT2     1
+ENDATA

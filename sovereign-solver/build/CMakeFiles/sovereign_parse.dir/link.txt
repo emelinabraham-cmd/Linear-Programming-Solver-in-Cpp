@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/sovereign_parse.dir/examples/sovereign_parse.cpp.o -o sovereign_parse  libsovereign_core.a 
