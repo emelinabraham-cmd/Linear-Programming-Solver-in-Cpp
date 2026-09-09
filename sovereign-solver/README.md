@@ -21,7 +21,9 @@ or any other optimization engine.
 
 STEP 1 — CORE MODEL FOUNDATION (complete)
 STEP 2 — MPS PARSER (complete)
-STEP 3 — SPARSE MATRIX REPRESENTATION (in progress: CSR + CSC complete)
+STEP 3 — SPARSE MATRIX REPRESENTATION (complete: CSR + CSC)
+STEP — REVISED SIMPLEX (complete: first dense implementation)
+STEP — PRESOLVE (complete: first structural presolver)
 
 ### Implemented
 
@@ -34,15 +36,18 @@ STEP 3 — SPARSE MATRIX REPRESENTATION (in progress: CSR + CSC complete)
 - MPS parser
 - CSR sparse matrix foundation
 - CSC sparse matrix foundation
+- Dense LU factorization
+- Basis and BasisSolver
+- Revised Simplex solver
+- Structural presolver
 - Unit tests
 
 ### Not implemented yet
 
 - Matrix addition
 - Matrix multiplication
-- Sparse matrix factorization
-- Presolve
-- Revised Simplex (implementation present; sparse/update variants not yet)
+- Sparse matrix factorization / sparse LU
+- Advanced presolve reductions (see presolve section)
 - Interior Point
 - MILP
 - QP
@@ -411,12 +416,24 @@ lower), `PL` (plus infinity upper).
 
 The objective defaults to `MINIMIZE`.
 
+### RHS vector-name field
+
+MPS RHS records use a fixed-field layout in which the vector name occupies
+columns 5-12. When that field is blank, the record begins directly with
+`(row, value)` pairs rather than a vector name. The parser detects this blank
+field explicitly and interprets such records as belonging to the empty
+(unnamed) RHS vector, so valid blank-vector records such as BLEND's are
+accepted.
+
 ### Limitations
 
-- Single RHS vector only (multiple vectors are rejected).
+- Single RHS vector only (multiple vectors are rejected); an unnamed/blank
+  vector name and a named vector are treated as two distinct vectors.
 - Single objective (`N`) row only.
-- Fixed-field MPS column widths are not enforced; records are parsed on
-  whitespace-separated fields.
+- Fixed-field MPS column widths are not enforced for ROWS, COLUMNS, or BOUNDS;
+  records are parsed on whitespace-separated fields. Only the RHS vector-name
+  field (columns 5-12) is inspected positionally to decide whether a vector
+  name is present.
 
 ### Example usage
 
@@ -444,6 +461,77 @@ ctest --test-dir build --output-on-failure
 
 ```sh
 ./build/basic_lp
+```
+
+## Presolve
+
+`sovereign::lp::Presolver` reduces an `OptimizationModel` before it reaches the
+Revised Simplex solver. It works on a private copy, so the original model is
+never mutated.
+
+### Pipeline
+
+```
+Original OptimizationModel
+          ↓
+      Presolver
+          ↓
+   Reduced OptimizationModel
+          ↓
+    Revised Simplex
+          ↓
+   Reduced Solution
+          ↓
+      Postsolve
+          ↓
+   Original Solution
+```
+
+The presolver currently implements these safe reductions:
+
+- **Empty rows** — constraints with no non-zero coefficients are evaluated
+  directly against their RHS; satisfied ones are removed and impossible ones
+  report `INFEASIBLE`.
+- **Empty columns** — variables with no non-zero coefficient in any constraint
+  are fixed to an objective-improving feasible bound (or reported `UNBOUNDED`
+  when the improving direction has no bound).
+- **Fixed variables** — variables with `lower == upper` are substituted into
+  every constraint and removed; the objective offset is updated.
+- **Simple bound tightening** — single-variable `x <= b`, `x >= b`, and `x = b`
+  constraints tighten variable bounds, with contradiction detection.
+- **Redundant simple bounds** — single-variable constraints already implied by
+  a variable's bounds are removed.
+
+The reduction passes run to a fixed point, so a variable fixed by bound
+tightening is substituted in the next sweep.
+
+### Postsolve
+
+`PresolveResult` records the original variable order, the values of eliminated
+variables, removed constraint names, and the objective offset. The current
+postsolve surface restores fixed-variable and empty-column values and rebuilds
+the original variable ordering via
+`PresolveResult::restoreVariableValues`. A full postsolve that recomputes
+constraint activity for more advanced reductions will be added later.
+
+### Tolerances
+
+The presolver uses `PresolveConfig::tolerance` (default `1e-9`) for detecting
+zero coefficients and fixed variables. It never relies on exact floating-point
+equality.
+
+### Known limitations
+
+Only the structural reductions listed above are implemented. The following are
+deliberately deferred: duplicate row/column detection, singleton-row
+elimination beyond simple bounds, general bound propagation, aggregation,
+coefficient scaling, dominated/parallel constraints, dual reductions, and
+sparse presolve algorithms.
+
+### Example
+
+```sh
+./build/sovereign_presolve tests/data/afiro.mps
 ```
 
 ## Revised Simplex solver (STEP — LP)

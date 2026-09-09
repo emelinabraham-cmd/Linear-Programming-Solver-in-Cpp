@@ -1,12 +1,14 @@
 #pragma once
 
 #include <cstddef>
+#include <optional>
 #include <string>
 #include <vector>
 
 #include "sovereign/core/model.hpp"
 #include "sovereign/lp/basis.hpp"
 #include "sovereign/lp/basis_solver.hpp"
+#include "sovereign/lp/presolve.hpp"
 #include "sovereign/solution/solution.hpp"
 
 namespace sovereign::lp {
@@ -16,6 +18,7 @@ struct SimplexConfig {
     double feasibilityTolerance = 1e-8;
     double optimalityTolerance = 1e-8;
     double pivotTolerance = 1e-10;
+    bool presolve = false;
 };
 
 class SimplexSolver {
@@ -74,6 +77,12 @@ private:
 
     StandardForm sf_;
     Basis* basis_ = nullptr;
+
+    // When presolve is enabled, activeModel_ points at the reduced model that
+    // the simplex phases operate on, and presolveResult_ holds the metadata
+    // needed to map the reduced solution back to the original variables.
+    const core::OptimizationModel* activeModel_ = nullptr;
+    std::optional<PresolveResult> presolveResult_;
 };
 
 } // namespace sovereign::lp

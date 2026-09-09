@@ -36,10 +36,21 @@ file into an internal `OptimizationModel` with no external solver dependency.
 
 ## Limitations
 
-- Single RHS vector only.
+- Single RHS vector only; an unnamed/blank vector name and a named vector are
+  treated as two distinct vectors.
 - Single objective (`N`) row only.
 - Objective direction defaults to MINIMIZE.
-- Fixed-field column widths not enforced (whitespace-separated parsing).
+- Fixed-field column widths not enforced for ROWS, COLUMNS, or BOUNDS
+  (whitespace-separated parsing). Only the RHS vector-name field (columns 5-12)
+  is inspected positionally to decide whether a vector name is present.
+
+## BLEND RHS compatibility
+
+The RHS parser now supports blank/omitted vector-name fields in fixed-field MPS
+records. A record whose vector-name field (columns 5-12) is blank is interpreted
+as belonging to the empty (unnamed) RHS vector and begins directly with
+`(row, value)` pairs. This fixes the BLEND benchmark RHS section without
+special-casing BLEND.
 
 ## Notes
 

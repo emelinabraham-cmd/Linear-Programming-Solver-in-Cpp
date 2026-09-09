@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/test_presolve_integration.dir/lp/test_presolve_integration.cpp.o -o test_presolve_integration  ../libsovereign_core.a ../lib/libgtest_main.a ../lib/libgtest.a 

@@ -1,6 +1,7 @@
 /home/niggapeace/Documents/SIH/sovereign-solver/build/CMakeFiles/sovereign_core.dir
 /home/niggapeace/Documents/SIH/sovereign-solver/build/CMakeFiles/basic_lp.dir
 /home/niggapeace/Documents/SIH/sovereign-solver/build/CMakeFiles/sovereign_parse.dir
+/home/niggapeace/Documents/SIH/sovereign-solver/build/CMakeFiles/sovereign_presolve.dir
 /home/niggapeace/Documents/SIH/sovereign-solver/build/CMakeFiles/test.dir
 /home/niggapeace/Documents/SIH/sovereign-solver/build/CMakeFiles/edit_cache.dir
 /home/niggapeace/Documents/SIH/sovereign-solver/build/CMakeFiles/rebuild_cache.dir
@@ -17,6 +18,8 @@
 /home/niggapeace/Documents/SIH/sovereign-solver/build/tests/CMakeFiles/test_basis.dir
 /home/niggapeace/Documents/SIH/sovereign-solver/build/tests/CMakeFiles/test_basis_solver.dir
 /home/niggapeace/Documents/SIH/sovereign-solver/build/tests/CMakeFiles/test_simplex_solver.dir
+/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/CMakeFiles/test_presolve.dir
+/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/CMakeFiles/test_presolve_integration.dir
 /home/niggapeace/Documents/SIH/sovereign-solver/build/tests/CMakeFiles/test.dir
 /home/niggapeace/Documents/SIH/sovereign-solver/build/tests/CMakeFiles/edit_cache.dir
 /home/niggapeace/Documents/SIH/sovereign-solver/build/tests/CMakeFiles/rebuild_cache.dir

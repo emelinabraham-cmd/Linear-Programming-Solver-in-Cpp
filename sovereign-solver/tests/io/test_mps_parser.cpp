@@ -151,6 +151,87 @@ TEST(MPSParserTest, MultipleRhsVectorsRejected) {
     EXPECT_THROW(parser.parse(dataPath("rhs_multiple_vectors.mps")), MPSParseError);
 }
 
+TEST(MPSParserTest, NamedRhsVectorStillWorks) {
+    MPSParser parser;
+    parser.parse(dataPath("rhs_single.mps"));
+    EXPECT_DOUBLE_EQ(parser.rhsValue("LIMIT1"), 10.0);
+    EXPECT_DOUBLE_EQ(parser.rhsValue("COST"), 0.0);
+}
+
+TEST(MPSParserTest, BlankRhsVectorNameWorks) {
+    MPSParser parser;
+    parser.parse(dataPath("rhs_blank_vector.mps"));
+
+    EXPECT_DOUBLE_EQ(parser.rhsValue("65"), 23.26);
+    EXPECT_DOUBLE_EQ(parser.rhsValue("66"), 5.25);
+    EXPECT_DOUBLE_EQ(parser.rhsValue("67"), 26.32);
+    EXPECT_DOUBLE_EQ(parser.rhsValue("68"), 21.05);
+    EXPECT_DOUBLE_EQ(parser.rhsValue("69"), 13.45);
+    EXPECT_DOUBLE_EQ(parser.rhsValue("70"), 2.58);
+    EXPECT_DOUBLE_EQ(parser.rhsValue("71"), 10.0);
+    EXPECT_DOUBLE_EQ(parser.rhsValue("72"), 10.0);
+}
+
+TEST(MPSParserTest, BlankRhsVectorTwoPairsOnOneLine) {
+    MPSParser parser;
+    parser.parse(dataPath("rhs_blank_vector.mps"));
+
+    // First record carries two pairs (65 and 66).
+    EXPECT_DOUBLE_EQ(parser.rhsValue("65"), 23.26);
+    EXPECT_DOUBLE_EQ(parser.rhsValue("66"), 5.25);
+}
+
+TEST(MPSParserTest, MultipleBlankRhsRecordsAccumulate) {
+    MPSParser parser;
+    parser.parse(dataPath("rhs_blank_vector.mps"));
+
+    EXPECT_DOUBLE_EQ(parser.rhsValue("67"), 26.32);
+    EXPECT_DOUBLE_EQ(parser.rhsValue("71"), 10.0);
+    EXPECT_DOUBLE_EQ(parser.rhsValue("72"), 10.0);
+}
+
+TEST(MPSParserTest, UnknownRowInBlankVectorRhsRejected) {
+    MPSParser parser;
+    EXPECT_THROW(parser.parse(dataPath("rhs_blank_vector_unknown_row.mps")),
+                 MPSParseError);
+}
+
+TEST(MPSParserTest, MalformedValueInBlankVectorRhsRejected) {
+    MPSParser parser;
+    EXPECT_THROW(parser.parse(dataPath("rhs_blank_vector_bad_number.mps")),
+                 MPSParseError);
+}
+
+TEST(MPSParserTest, BlankRhsVectorModelAssembly) {
+    MPSParser parser;
+    auto model = parser.parse(dataPath("rhs_blank_vector.mps"));
+
+    EXPECT_EQ(model.name(), "TESTPROB");
+    EXPECT_EQ(model.variableCount(), 1u);
+    EXPECT_EQ(model.constraintCount(), 8u);
+
+    EXPECT_DOUBLE_EQ(model.getConstraint("65").rhs(), 23.26);
+    EXPECT_DOUBLE_EQ(model.getConstraint("66").rhs(), 5.25);
+    EXPECT_DOUBLE_EQ(model.getConstraint("67").rhs(), 26.32);
+    EXPECT_DOUBLE_EQ(model.getConstraint("68").rhs(), 21.05);
+    EXPECT_DOUBLE_EQ(model.getConstraint("69").rhs(), 13.45);
+    EXPECT_DOUBLE_EQ(model.getConstraint("70").rhs(), 2.58);
+    EXPECT_DOUBLE_EQ(model.getConstraint("71").rhs(), 10.0);
+    EXPECT_DOUBLE_EQ(model.getConstraint("72").rhs(), 10.0);
+}
+
+TEST(MPSParserTest, ParseBlendIntegration) {
+    MPSParser parser;
+    auto model = parser.parse(dataPath("blend.mps"));
+
+    EXPECT_EQ(model.name(), "BLEND");
+    EXPECT_GT(model.variableCount(), 0u);
+    EXPECT_GT(model.constraintCount(), 0u);
+    EXPECT_GT(model.nonzeroCount(), 0u);
+    EXPECT_EQ(model.objective().sense(),
+              sovereign::core::ObjectiveSense::MINIMIZE);
+}
+
 TEST(MPSParserTest, LowerBound) {
     MPSParser parser;
     parser.parse(dataPath("bounds_lo.mps"));

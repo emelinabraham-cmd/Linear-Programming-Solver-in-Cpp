@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/sovereign_presolve.dir/examples/sovereign_presolve.cpp.o -o sovereign_presolve  libsovereign_core.a 

@@ -49,6 +49,18 @@ target_compile_definitions(test_simplex_solver PRIVATE
     TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/data")
 sovereign_enable_warnings(test_simplex_solver)
 
+add_executable(test_presolve lp/test_presolve.cpp)
+target_link_libraries(test_presolve PRIVATE sovereign_core GTest::gtest_main)
+target_compile_definitions(test_presolve PRIVATE
+    TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/data")
+sovereign_enable_warnings(test_presolve)
+
+add_executable(test_presolve_integration lp/test_presolve_integration.cpp)
+target_link_libraries(test_presolve_integration PRIVATE sovereign_core GTest::gtest_main)
+target_compile_definitions(test_presolve_integration PRIVATE
+    TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/data")
+sovereign_enable_warnings(test_presolve_integration)
+
 include(GoogleTest)
 gtest_discover_tests(test_model)
 gtest_discover_tests(test_mps_parser)
@@ -59,3 +71,5 @@ gtest_discover_tests(test_lu_factorization)
 gtest_discover_tests(test_basis)
 gtest_discover_tests(test_basis_solver)
 gtest_discover_tests(test_simplex_solver)
+gtest_discover_tests(test_presolve)
+gtest_discover_tests(test_presolve_integration)

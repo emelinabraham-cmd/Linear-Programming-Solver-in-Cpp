@@ -21,6 +21,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/sovereign_core.dir/src/lp/basis.cpp.o.d"
   "CMakeFiles/sovereign_core.dir/src/lp/basis_solver.cpp.o"
   "CMakeFiles/sovereign_core.dir/src/lp/basis_solver.cpp.o.d"
+  "CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o"
+  "CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o.d"
   "CMakeFiles/sovereign_core.dir/src/lp/simplex_solver.cpp.o"
   "CMakeFiles/sovereign_core.dir/src/lp/simplex_solver.cpp.o.d"
   "CMakeFiles/sovereign_core.dir/src/solution/solution.cpp.o"

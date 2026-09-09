@@ -23,6 +23,22 @@ bool hasLeadingWhitespace(const std::string& s) {
     return !s.empty() && (s[0] == ' ' || s[0] == '\t');
 }
 
+// In fixed-field MPS, the RHS vector name occupies columns 5-12 (0-based
+// indices 4..11). Returns true when that field contains no non-whitespace
+// character, meaning the record has an omitted/blank vector name and begins
+// directly with (row, value) pairs.
+bool isRhsVectorNameBlank(const std::string& line) {
+    constexpr std::size_t begin = 4;
+    constexpr std::size_t end = 12;
+    for (std::size_t i = begin; i < end && i < line.size(); ++i) {
+        const char c = line[i];
+        if (c != ' ' && c != '\t') {
+            return false;
+        }
+    }
+    return true;
+}
+
 std::string trim(const std::string& s) {
     std::size_t first = s.find_first_not_of(" \t");
     if (first == std::string::npos) {
@@ -218,13 +234,27 @@ sovereign::core::OptimizationModel MPSParser::parse(const std::string& filename)
                 }
             }
         } else if (section == Section::RHS) {
-            if (tokens.size() < 3) {
+            // Fixed-field MPS RHS records are either:
+            //
+            //   <vector> <row> <value> [<row> <value>]
+            //
+            // or, when the vector-name field (columns 5-12) is blank:
+            //
+            //   <row> <value> [<row> <value>]
+            //
+            // The presence of the vector name is decided by the fixed field,
+            // not by whitespace splitting, so a blank field is never mistaken
+            // for a row name.
+            const bool blankVector = isRhsVectorNameBlank(line);
+            const std::string vector = blankVector ? std::string() : tokens[0];
+            const std::size_t firstPairToken = blankVector ? 0 : 1;
+
+            const std::size_t pairTokens = tokens.size() - firstPairToken;
+            if (pairTokens == 0 || pairTokens % 2 != 0) {
                 throw MPSParseError(
                     filename, lineNumber,
-                    "malformed RHS record: expected vector name, row, value");
+                    "malformed RHS record: expected (row, value) pairs");
             }
-
-            const std::string& vector = tokens[0];
 
             if (!rhsVectorSet) {
                 rhsVectorName = vector;
@@ -236,15 +266,7 @@ sovereign::core::OptimizationModel MPSParser::parse(const std::string& filename)
                                         "'");
             }
 
-            const std::size_t pairTokens = tokens.size() - 1;
-            if (pairTokens % 2 != 0) {
-                throw MPSParseError(
-                    filename, lineNumber,
-                    "malformed RHS record: vector name must be followed by "
-                    "(row, value) pairs");
-            }
-
-            for (std::size_t i = 1; i < tokens.size(); i += 2) {
+            for (std::size_t i = firstPairToken; i < tokens.size(); i += 2) {
                 const std::string& row = tokens[i];
 
                 bool rowExists = false;

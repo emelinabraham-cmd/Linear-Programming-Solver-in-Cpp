@@ -211,6 +211,19 @@ sovereign_parse/fast:
 .PHONY : sovereign_parse/fast
 
 #=============================================================================
+# Target rules for targets named sovereign_presolve
+
+# Build rule for target.
+sovereign_presolve: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sovereign_presolve
+.PHONY : sovereign_presolve
+
+# fast build rule for target.
+sovereign_presolve/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sovereign_presolve.dir/build.make CMakeFiles/sovereign_presolve.dir/build
+.PHONY : sovereign_presolve/fast
+
+#=============================================================================
 # Target rules for targets named test_model
 
 # Build rule for target.
@@ -328,6 +341,32 @@ test_simplex_solver/fast:
 .PHONY : test_simplex_solver/fast
 
 #=============================================================================
+# Target rules for targets named test_presolve
+
+# Build rule for target.
+test_presolve: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_presolve
+.PHONY : test_presolve
+
+# fast build rule for target.
+test_presolve/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_presolve.dir/build.make tests/CMakeFiles/test_presolve.dir/build
+.PHONY : test_presolve/fast
+
+#=============================================================================
+# Target rules for targets named test_presolve_integration
+
+# Build rule for target.
+test_presolve_integration: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_presolve_integration
+.PHONY : test_presolve_integration
+
+# fast build rule for target.
+test_presolve_integration/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_presolve_integration.dir/build.make tests/CMakeFiles/test_presolve_integration.dir/build
+.PHONY : test_presolve_integration/fast
+
+#=============================================================================
 # Target rules for targets named gmock
 
 # Build rule for target.
@@ -426,6 +465,30 @@ examples/sovereign_parse.s: examples/sovereign_parse.cpp.s
 examples/sovereign_parse.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sovereign_parse.dir/build.make CMakeFiles/sovereign_parse.dir/examples/sovereign_parse.cpp.s
 .PHONY : examples/sovereign_parse.cpp.s
+
+examples/sovereign_presolve.o: examples/sovereign_presolve.cpp.o
+.PHONY : examples/sovereign_presolve.o
+
+# target to build an object file
+examples/sovereign_presolve.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sovereign_presolve.dir/build.make CMakeFiles/sovereign_presolve.dir/examples/sovereign_presolve.cpp.o
+.PHONY : examples/sovereign_presolve.cpp.o
+
+examples/sovereign_presolve.i: examples/sovereign_presolve.cpp.i
+.PHONY : examples/sovereign_presolve.i
+
+# target to preprocess a source file
+examples/sovereign_presolve.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sovereign_presolve.dir/build.make CMakeFiles/sovereign_presolve.dir/examples/sovereign_presolve.cpp.i
+.PHONY : examples/sovereign_presolve.cpp.i
+
+examples/sovereign_presolve.s: examples/sovereign_presolve.cpp.s
+.PHONY : examples/sovereign_presolve.s
+
+# target to generate assembly for a file
+examples/sovereign_presolve.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sovereign_presolve.dir/build.make CMakeFiles/sovereign_presolve.dir/examples/sovereign_presolve.cpp.s
+.PHONY : examples/sovereign_presolve.cpp.s
 
 src/core/constraint.o: src/core/constraint.cpp.o
 .PHONY : src/core/constraint.o
@@ -691,6 +754,30 @@ src/lp/basis_solver.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sovereign_core.dir/build.make CMakeFiles/sovereign_core.dir/src/lp/basis_solver.cpp.s
 .PHONY : src/lp/basis_solver.cpp.s
 
+src/lp/presolve.o: src/lp/presolve.cpp.o
+.PHONY : src/lp/presolve.o
+
+# target to build an object file
+src/lp/presolve.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sovereign_core.dir/build.make CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o
+.PHONY : src/lp/presolve.cpp.o
+
+src/lp/presolve.i: src/lp/presolve.cpp.i
+.PHONY : src/lp/presolve.i
+
+# target to preprocess a source file
+src/lp/presolve.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sovereign_core.dir/build.make CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.i
+.PHONY : src/lp/presolve.cpp.i
+
+src/lp/presolve.s: src/lp/presolve.cpp.s
+.PHONY : src/lp/presolve.s
+
+# target to generate assembly for a file
+src/lp/presolve.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sovereign_core.dir/build.make CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.s
+.PHONY : src/lp/presolve.cpp.s
+
 src/lp/simplex_solver.o: src/lp/simplex_solver.cpp.o
 .PHONY : src/lp/simplex_solver.o
 
@@ -759,6 +846,7 @@ help:
 	@echo "... gtest_main"
 	@echo "... sovereign_core"
 	@echo "... sovereign_parse"
+	@echo "... sovereign_presolve"
 	@echo "... test_basis"
 	@echo "... test_basis_solver"
 	@echo "... test_csc_matrix"
@@ -766,6 +854,8 @@ help:
 	@echo "... test_lu_factorization"
 	@echo "... test_model"
 	@echo "... test_mps_parser"
+	@echo "... test_presolve"
+	@echo "... test_presolve_integration"
 	@echo "... test_simplex_solver"
 	@echo "... test_vector"
 	@echo "... examples/basic_lp.o"
@@ -774,6 +864,9 @@ help:
 	@echo "... examples/sovereign_parse.o"
 	@echo "... examples/sovereign_parse.i"
 	@echo "... examples/sovereign_parse.s"
+	@echo "... examples/sovereign_presolve.o"
+	@echo "... examples/sovereign_presolve.i"
+	@echo "... examples/sovereign_presolve.s"
 	@echo "... src/core/constraint.o"
 	@echo "... src/core/constraint.i"
 	@echo "... src/core/constraint.s"
@@ -807,6 +900,9 @@ help:
 	@echo "... src/lp/basis_solver.o"
 	@echo "... src/lp/basis_solver.i"
 	@echo "... src/lp/basis_solver.s"
+	@echo "... src/lp/presolve.o"
+	@echo "... src/lp/presolve.i"
+	@echo "... src/lp/presolve.s"
 	@echo "... src/lp/simplex_solver.o"
 	@echo "... src/lp/simplex_solver.i"
 	@echo "... src/lp/simplex_solver.s"

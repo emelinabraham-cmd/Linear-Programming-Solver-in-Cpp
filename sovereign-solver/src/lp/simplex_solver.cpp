@@ -6,6 +6,7 @@
 #include <limits>
 #include <stdexcept>
 #include <string>
+#include <unordered_map>
 
 #include "sovereign/linalg/lu_factorization.hpp"
 
@@ -21,12 +22,16 @@ bool isFinite(double v) { return std::isfinite(v); }
 
 SimplexSolver::SimplexSolver(const core::OptimizationModel& model,
                              SimplexConfig config)
-    : model_(model), config_(std::move(config)) {}
+    : model_(model),
+      config_(std::move(config)),
+      activeModel_(&model) {}
 
 solution::Solution SimplexSolver::solve() {
     const auto wallStart = std::chrono::steady_clock::now();
     iterationCount_ = 0;
     objectiveOffset_ = 0.0;
+    activeModel_ = &model_;
+    presolveResult_.reset();
     maximizeProblem_ =
         model_.objective().sense() == core::ObjectiveSense::MAXIMIZE;
 
@@ -40,6 +45,32 @@ solution::Solution SimplexSolver::solve() {
     };
 
     try {
+        if (config_.presolve) {
+            Presolver presolver;
+            PresolveResult pr = presolver.presolve(model_);
+
+            switch (pr.status) {
+                case PresolveStatus::INFEASIBLE:
+                    return finish(solution::SolverStatus::INFEASIBLE,
+                                  "LP is infeasible: presolve detected an "
+                                  "impossible empty row or contradictory "
+                                  "bounds.");
+                case PresolveStatus::UNBOUNDED:
+                    return finish(solution::SolverStatus::UNBOUNDED,
+                                  "LP is unbounded: presolve detected an "
+                                  "objective-improving direction without a "
+                                  "finite bound.");
+                case PresolveStatus::REDUCED:
+                case PresolveStatus::UNCHANGED:
+                    break;
+            }
+
+            presolveResult_ = std::move(pr);
+            if (presolveResult_->status == PresolveStatus::REDUCED) {
+                activeModel_ = &presolveResult_->reducedModel;
+            }
+        }
+
         buildStandardForm();
         buildInitialBasis();
 
@@ -68,9 +99,10 @@ solution::Solution SimplexSolver::solve() {
 }
 
 void SimplexSolver::buildStandardForm() {
-    const std::size_t nOrig = model_.variableCount();
-    const std::size_t mOrig = model_.constraintCount();
-    const auto& varNames = model_.variableNames();
+    const core::OptimizationModel& model = *activeModel_;
+    const std::size_t nOrig = model.variableCount();
+    const std::size_t mOrig = model.constraintCount();
+    const auto& varNames = model.variableNames();
 
     // Classify each variable's bound kind.
     sf_.vars.clear();
@@ -78,7 +110,7 @@ void SimplexSolver::buildStandardForm() {
     std::size_t numBoundRows = 0;
     std::size_t numVarCols = 0;
     for (std::size_t vi = 0; vi < nOrig; ++vi) {
-        const auto& var = model_.getVariable(varNames[vi]);
+        const auto& var = model.getVariable(varNames[vi]);
         const bool hasLo = var.hasLowerBound();
         const bool hasHi = var.hasUpperBound();
         const double lo = hasLo ? *var.lower() : -kInfinity;
@@ -124,7 +156,7 @@ void SimplexSolver::buildStandardForm() {
     std::vector<bool> effNegate(mOrig, false);
     std::vector<core::ConstraintSense> effSense(mOrig);
     for (std::size_t ci = 0; ci < mOrig; ++ci) {
-        const auto& con = model_.getConstraint(model_.constraintNames()[ci]);
+        const auto& con = model.getConstraint(model.constraintNames()[ci]);
         const auto& coeffs = con.coefficients();
         double rhs = con.rhs();
         for (std::size_t vi = 0; vi < nOrig; ++vi) {
@@ -213,8 +245,8 @@ void SimplexSolver::buildStandardForm() {
 
     // Fill the original constraint rows.
     for (std::size_t ci = 0; ci < mOrig; ++ci) {
-        const auto& cname = model_.constraintNames()[ci];
-        const auto& con = model_.getConstraint(cname);
+        const auto& cname = model.constraintNames()[ci];
+        const auto& con = model.getConstraint(cname);
         const auto& coeffs = con.coefficients();
 
         // Structural variable contribution.
@@ -286,8 +318,8 @@ void SimplexSolver::buildStandardForm() {
     for (std::size_t vi = 0; vi < nOrig; ++vi) {
         const auto& sv = sf_.vars[vi];
         const double z = maximizeProblem_
-                             ? -model_.objective().coefficient(varNames[vi])
-                             : model_.objective().coefficient(varNames[vi]);
+                             ? -model.objective().coefficient(varNames[vi])
+                             : model.objective().coefficient(varNames[vi]);
 
         switch (sv.kind) {
             case VarKind::FREE:
@@ -574,13 +606,17 @@ solution::Solution SimplexSolver::extractSolution() const {
         }
     }
 
+    const core::OptimizationModel& model = *activeModel_;
     solution::Solution sol;
-    const auto& varNames = model_.variableNames();
+    const auto& varNames = model.variableNames();
     double objVal = 0.0;
+
+    std::unordered_map<std::string, double> activeValues;
+    activeValues.reserve(varNames.size());
 
     for (std::size_t vi = 0; vi < varNames.size(); ++vi) {
         const auto& sv = sf_.vars[vi];
-        const double z = model_.objective().coefficient(varNames[vi]);
+        const double z = model.objective().coefficient(varNames[vi]);
         double origVal = 0.0;
 
         switch (sv.kind) {
@@ -598,11 +634,29 @@ solution::Solution SimplexSolver::extractSolution() const {
                 break;
         }
 
-        sol.setVariableValue(varNames[vi], origVal);
+        activeValues.emplace(varNames[vi], origVal);
         objVal += z * origVal;
     }
 
-    sol.setObjectiveValue(objVal);
+    if (presolveResult_.has_value()) {
+        const auto fullValues =
+            presolveResult_->restoreVariableValues(activeValues);
+
+        // The reduced objective plus the presolve offset equals the original
+        // objective. The offset already accounts for the fixed/eliminated
+        // variables, so we must not add their contribution a second time.
+        sol.setObjectiveValue(objVal + presolveResult_->objectiveOffset);
+
+        for (const auto& name : presolveResult_->originalVariableOrder) {
+            sol.setVariableValue(name, fullValues.at(name));
+        }
+    } else {
+        sol.setObjectiveValue(objVal);
+        for (const auto& name : varNames) {
+            sol.setVariableValue(name, activeValues.at(name));
+        }
+    }
+
     return sol;
 }
 

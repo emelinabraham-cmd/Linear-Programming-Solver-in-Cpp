@@ -37,6 +37,7 @@ set(SOURCES
     src/lp/basis.cpp
     src/lp/basis_solver.cpp
     src/lp/simplex_solver.cpp
+    src/lp/presolve.cpp
 )
 
 add_library(sovereign_core STATIC ${SOURCES})
@@ -55,6 +56,10 @@ sovereign_enable_warnings(basic_lp)
 add_executable(sovereign_parse examples/sovereign_parse.cpp)
 target_link_libraries(sovereign_parse PRIVATE sovereign_core)
 sovereign_enable_warnings(sovereign_parse)
+
+add_executable(sovereign_presolve examples/sovereign_presolve.cpp)
+target_link_libraries(sovereign_presolve PRIVATE sovereign_core)
+sovereign_enable_warnings(sovereign_presolve)
 
 enable_testing()
 add_subdirectory(tests)

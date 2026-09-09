@@ -251,6 +251,20 @@ CMakeFiles/sovereign_core.dir/src/lp/simplex_solver.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sovereign_core.dir/src/lp/simplex_solver.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/niggapeace/Documents/SIH/sovereign-solver/src/lp/simplex_solver.cpp -o CMakeFiles/sovereign_core.dir/src/lp/simplex_solver.cpp.s
 
+CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o: CMakeFiles/sovereign_core.dir/flags.make
+CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o: /home/niggapeace/Documents/SIH/sovereign-solver/src/lp/presolve.cpp
+CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o: CMakeFiles/sovereign_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/niggapeace/Documents/SIH/sovereign-solver/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o -MF CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o.d -o CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o -c /home/niggapeace/Documents/SIH/sovereign-solver/src/lp/presolve.cpp
+
+CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/niggapeace/Documents/SIH/sovereign-solver/src/lp/presolve.cpp > CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.i
+
+CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/niggapeace/Documents/SIH/sovereign-solver/src/lp/presolve.cpp -o CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.s
+
 # Object files for target sovereign_core
 sovereign_core_OBJECTS = \
 "CMakeFiles/sovereign_core.dir/src/core/variable.cpp.o" \
@@ -265,7 +279,8 @@ sovereign_core_OBJECTS = \
 "CMakeFiles/sovereign_core.dir/src/linalg/lu_factorization.cpp.o" \
 "CMakeFiles/sovereign_core.dir/src/lp/basis.cpp.o" \
 "CMakeFiles/sovereign_core.dir/src/lp/basis_solver.cpp.o" \
-"CMakeFiles/sovereign_core.dir/src/lp/simplex_solver.cpp.o"
+"CMakeFiles/sovereign_core.dir/src/lp/simplex_solver.cpp.o" \
+"CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o"
 
 # External object files for target sovereign_core
 sovereign_core_EXTERNAL_OBJECTS =
@@ -283,9 +298,10 @@ libsovereign_core.a: CMakeFiles/sovereign_core.dir/src/linalg/lu_factorization.c
 libsovereign_core.a: CMakeFiles/sovereign_core.dir/src/lp/basis.cpp.o
 libsovereign_core.a: CMakeFiles/sovereign_core.dir/src/lp/basis_solver.cpp.o
 libsovereign_core.a: CMakeFiles/sovereign_core.dir/src/lp/simplex_solver.cpp.o
+libsovereign_core.a: CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o
 libsovereign_core.a: CMakeFiles/sovereign_core.dir/build.make
 libsovereign_core.a: CMakeFiles/sovereign_core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/niggapeace/Documents/SIH/sovereign-solver/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Linking CXX static library libsovereign_core.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/niggapeace/Documents/SIH/sovereign-solver/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Linking CXX static library libsovereign_core.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/sovereign_core.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/sovereign_core.dir/link.txt --verbose=$(VERBOSE)
 

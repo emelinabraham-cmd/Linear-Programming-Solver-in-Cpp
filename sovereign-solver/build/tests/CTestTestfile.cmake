@@ -13,4 +13,6 @@ include("/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/test_lu_fac
 include("/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/test_basis[1]_include.cmake")
 include("/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/test_basis_solver[1]_include.cmake")
 include("/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/test_simplex_solver[1]_include.cmake")
+include("/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/test_presolve[1]_include.cmake")
+include("/home/niggapeace/Documents/SIH/sovereign-solver/build/tests/test_presolve_integration[1]_include.cmake")
 subdirs("../_deps/googletest-build")

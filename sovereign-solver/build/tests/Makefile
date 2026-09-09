@@ -297,6 +297,34 @@ test_simplex_solver/fast:
 	cd /home/niggapeace/Documents/SIH/sovereign-solver/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_simplex_solver.dir/build.make tests/CMakeFiles/test_simplex_solver.dir/build
 .PHONY : test_simplex_solver/fast
 
+# Convenience name for target.
+tests/CMakeFiles/test_presolve.dir/rule:
+	cd /home/niggapeace/Documents/SIH/sovereign-solver/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/test_presolve.dir/rule
+.PHONY : tests/CMakeFiles/test_presolve.dir/rule
+
+# Convenience name for target.
+test_presolve: tests/CMakeFiles/test_presolve.dir/rule
+.PHONY : test_presolve
+
+# fast build rule for target.
+test_presolve/fast:
+	cd /home/niggapeace/Documents/SIH/sovereign-solver/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_presolve.dir/build.make tests/CMakeFiles/test_presolve.dir/build
+.PHONY : test_presolve/fast
+
+# Convenience name for target.
+tests/CMakeFiles/test_presolve_integration.dir/rule:
+	cd /home/niggapeace/Documents/SIH/sovereign-solver/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/test_presolve_integration.dir/rule
+.PHONY : tests/CMakeFiles/test_presolve_integration.dir/rule
+
+# Convenience name for target.
+test_presolve_integration: tests/CMakeFiles/test_presolve_integration.dir/rule
+.PHONY : test_presolve_integration
+
+# fast build rule for target.
+test_presolve_integration/fast:
+	cd /home/niggapeace/Documents/SIH/sovereign-solver/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_presolve_integration.dir/build.make tests/CMakeFiles/test_presolve_integration.dir/build
+.PHONY : test_presolve_integration/fast
+
 core/test_model.o: core/test_model.cpp.o
 .PHONY : core/test_model.o
 
@@ -489,6 +517,54 @@ lp/test_basis_solver.cpp.s:
 	cd /home/niggapeace/Documents/SIH/sovereign-solver/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_basis_solver.dir/build.make tests/CMakeFiles/test_basis_solver.dir/lp/test_basis_solver.cpp.s
 .PHONY : lp/test_basis_solver.cpp.s
 
+lp/test_presolve.o: lp/test_presolve.cpp.o
+.PHONY : lp/test_presolve.o
+
+# target to build an object file
+lp/test_presolve.cpp.o:
+	cd /home/niggapeace/Documents/SIH/sovereign-solver/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_presolve.dir/build.make tests/CMakeFiles/test_presolve.dir/lp/test_presolve.cpp.o
+.PHONY : lp/test_presolve.cpp.o
+
+lp/test_presolve.i: lp/test_presolve.cpp.i
+.PHONY : lp/test_presolve.i
+
+# target to preprocess a source file
+lp/test_presolve.cpp.i:
+	cd /home/niggapeace/Documents/SIH/sovereign-solver/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_presolve.dir/build.make tests/CMakeFiles/test_presolve.dir/lp/test_presolve.cpp.i
+.PHONY : lp/test_presolve.cpp.i
+
+lp/test_presolve.s: lp/test_presolve.cpp.s
+.PHONY : lp/test_presolve.s
+
+# target to generate assembly for a file
+lp/test_presolve.cpp.s:
+	cd /home/niggapeace/Documents/SIH/sovereign-solver/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_presolve.dir/build.make tests/CMakeFiles/test_presolve.dir/lp/test_presolve.cpp.s
+.PHONY : lp/test_presolve.cpp.s
+
+lp/test_presolve_integration.o: lp/test_presolve_integration.cpp.o
+.PHONY : lp/test_presolve_integration.o
+
+# target to build an object file
+lp/test_presolve_integration.cpp.o:
+	cd /home/niggapeace/Documents/SIH/sovereign-solver/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_presolve_integration.dir/build.make tests/CMakeFiles/test_presolve_integration.dir/lp/test_presolve_integration.cpp.o
+.PHONY : lp/test_presolve_integration.cpp.o
+
+lp/test_presolve_integration.i: lp/test_presolve_integration.cpp.i
+.PHONY : lp/test_presolve_integration.i
+
+# target to preprocess a source file
+lp/test_presolve_integration.cpp.i:
+	cd /home/niggapeace/Documents/SIH/sovereign-solver/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_presolve_integration.dir/build.make tests/CMakeFiles/test_presolve_integration.dir/lp/test_presolve_integration.cpp.i
+.PHONY : lp/test_presolve_integration.cpp.i
+
+lp/test_presolve_integration.s: lp/test_presolve_integration.cpp.s
+.PHONY : lp/test_presolve_integration.s
+
+# target to generate assembly for a file
+lp/test_presolve_integration.cpp.s:
+	cd /home/niggapeace/Documents/SIH/sovereign-solver/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_presolve_integration.dir/build.make tests/CMakeFiles/test_presolve_integration.dir/lp/test_presolve_integration.cpp.s
+.PHONY : lp/test_presolve_integration.cpp.s
+
 lp/test_simplex_solver.o: lp/test_simplex_solver.cpp.o
 .PHONY : lp/test_simplex_solver.o
 
@@ -533,6 +609,8 @@ help:
 	@echo "... test_lu_factorization"
 	@echo "... test_model"
 	@echo "... test_mps_parser"
+	@echo "... test_presolve"
+	@echo "... test_presolve_integration"
 	@echo "... test_simplex_solver"
 	@echo "... test_vector"
 	@echo "... core/test_model.o"
@@ -559,6 +637,12 @@ help:
 	@echo "... lp/test_basis_solver.o"
 	@echo "... lp/test_basis_solver.i"
 	@echo "... lp/test_basis_solver.s"
+	@echo "... lp/test_presolve.o"
+	@echo "... lp/test_presolve.i"
+	@echo "... lp/test_presolve.s"
+	@echo "... lp/test_presolve_integration.o"
+	@echo "... lp/test_presolve_integration.i"
+	@echo "... lp/test_presolve_integration.s"
 	@echo "... lp/test_simplex_solver.o"
 	@echo "... lp/test_simplex_solver.i"
 	@echo "... lp/test_simplex_solver.s"

@@ -19,6 +19,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/niggapeace/Documents/SIH/sovereign-solver/src/linalg/vector.cpp" "CMakeFiles/sovereign_core.dir/src/linalg/vector.cpp.o" "gcc" "CMakeFiles/sovereign_core.dir/src/linalg/vector.cpp.o.d"
   "/home/niggapeace/Documents/SIH/sovereign-solver/src/lp/basis.cpp" "CMakeFiles/sovereign_core.dir/src/lp/basis.cpp.o" "gcc" "CMakeFiles/sovereign_core.dir/src/lp/basis.cpp.o.d"
   "/home/niggapeace/Documents/SIH/sovereign-solver/src/lp/basis_solver.cpp" "CMakeFiles/sovereign_core.dir/src/lp/basis_solver.cpp.o" "gcc" "CMakeFiles/sovereign_core.dir/src/lp/basis_solver.cpp.o.d"
+  "/home/niggapeace/Documents/SIH/sovereign-solver/src/lp/presolve.cpp" "CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o" "gcc" "CMakeFiles/sovereign_core.dir/src/lp/presolve.cpp.o.d"
   "/home/niggapeace/Documents/SIH/sovereign-solver/src/lp/simplex_solver.cpp" "CMakeFiles/sovereign_core.dir/src/lp/simplex_solver.cpp.o" "gcc" "CMakeFiles/sovereign_core.dir/src/lp/simplex_solver.cpp.o.d"
   "/home/niggapeace/Documents/SIH/sovereign-solver/src/solution/solution.cpp" "CMakeFiles/sovereign_core.dir/src/solution/solution.cpp.o" "gcc" "CMakeFiles/sovereign_core.dir/src/solution/solution.cpp.o.d"
   )

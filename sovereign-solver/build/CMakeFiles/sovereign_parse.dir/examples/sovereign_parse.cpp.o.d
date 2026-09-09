@@ -185,6 +185,7 @@ CMakeFiles/sovereign_parse.dir/examples/sovereign_parse.cpp.o: \
  /home/niggapeace/Documents/SIH/sovereign-solver/include/sovereign/lp/basis.hpp \
  /home/niggapeace/Documents/SIH/sovereign-solver/include/sovereign/lp/basis_solver.hpp \
  /home/niggapeace/Documents/SIH/sovereign-solver/include/sovereign/linalg/lu_factorization.hpp \
+ /home/niggapeace/Documents/SIH/sovereign-solver/include/sovereign/lp/presolve.hpp \
  /home/niggapeace/Documents/SIH/sovereign-solver/include/sovereign/solution/solution.hpp \
  /usr/include/c++/13/chrono /usr/include/c++/13/bits/chrono.h \
  /usr/include/c++/13/ratio /usr/include/c++/13/cstdint \

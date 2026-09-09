@@ -350,6 +350,7 @@ tests/CMakeFiles/test_simplex_solver.dir/lp/test_simplex_solver.cpp.o: \
  /home/niggapeace/Documents/SIH/sovereign-solver/include/sovereign/lp/basis.hpp \
  /home/niggapeace/Documents/SIH/sovereign-solver/include/sovereign/lp/basis_solver.hpp \
  /home/niggapeace/Documents/SIH/sovereign-solver/include/sovereign/linalg/lu_factorization.hpp \
+ /home/niggapeace/Documents/SIH/sovereign-solver/include/sovereign/lp/presolve.hpp \
  /home/niggapeace/Documents/SIH/sovereign-solver/include/sovereign/solution/solution.hpp \
  /usr/include/c++/13/chrono /usr/include/c++/13/bits/chrono_io.h \
  /usr/include/c++/13/iomanip /usr/include/c++/13/bits/quoted_string.h \
